@@ -927,7 +927,7 @@ paths:
       - 16.601
       - 16.958
       - 17.427
-    installed_t: 34.7
+    installed_t: 34.77
     installed_phase: 4
   - azimuth:
       - -2.299
@@ -1131,7 +1131,7 @@ paths:
       - 15.119
       - 15.426
       - 15.829
-    installed_t: 51.81
+    installed_t: 51.89
     installed_phase: 4
   - azimuth:
       - -2.473
@@ -1335,7 +1335,7 @@ paths:
       - 13.868
       - 14.139
       - 14.496
-    installed_t: 69.82
+    installed_t: 69.92
     installed_phase: 4
   - azimuth:
       - -2.72
@@ -1539,5 +1539,5 @@ paths:
       - 12.779
       - 13.028
       - 13.354
-    installed_t: 89.08
+    installed_t: 89.18
     installed_phase: 4

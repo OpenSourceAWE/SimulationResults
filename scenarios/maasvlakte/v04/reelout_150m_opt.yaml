@@ -5,11 +5,11 @@ simulation:
   project: "system_reelout_maasvlakte.yaml" # system project flown
   rel_turbulence: 0.0               # turbulence level in [0, 1] passed to init
   wind_speed: 4.0                   # mean wind speed in m/s passed to init
-  time: "13:46:17"                  # wall-clock time the run finished
-  date: "2026-11-29"                # wall-clock date the run finished
-  hostname: "ufryzen"               # machine the run executed on
-  git_hash: "aac9013"               # RobustKiteControllers.jl commit hash
-  git_status: "dirty"               # RobustKiteControllers.jl working tree: clean or dirty
+  time: "05:13:23"                  # wall-clock time the run finished
+  date: "2026-12-01"                # wall-clock date the run finished
+  hostname: "framework"             # machine the run executed on
+  git_hash: "aad5a56"               # RobustKiteControllers.jl commit hash
+  git_status: "clean"               # RobustKiteControllers.jl working tree: clean or dirty
 fig8_metrics:
   settled_from: 28.5                # sim time the scoring window begins [s]
   settle_time: 26.5                 # time after t_start to converge [s]
@@ -58,7 +58,7 @@ reelout:
   v_app_phase4:
     duration: 119.1                 # phase-4 window length [s]
     mean_m_s: 13.33                 # mean apparent wind speed [m/s]
-    min_m_s: 9.1                    # min apparent wind speed [m/s]
+    min_m_s: 9.09                   # min apparent wind speed [m/s]
     max_m_s: 18.06                  # max apparent wind speed [m/s]
     v_app_ref_m_s: 27.0             # reference apparent wind speed [m/s]
     deviation_pct: -50.6            # mean v_app deviation from v_app_ref [%]
@@ -75,7 +75,7 @@ reelout:
     duration: 118.0                 # reeling window length [s]
     n_samples: 10624                # sample count in the reeling window
     energy_kJ: 386.0                # energy over the reeling window [kJ]
-    energy_run_kJ: 389.1            # energy over the whole run [kJ]
+    energy_run_kJ: 389.0            # energy over the whole run [kJ]
   winch_state:
     speed_pct: 100.0                # % of the reeling window in speed control (state 1)
     lower_force_pct: 0.0            # % in the LowerForceController, reeling in (state 0)
@@ -84,7 +84,7 @@ reelout:
   ringing:
     n_peaks: 2                      # ring peaks detected above peak_floor
     period: 5.5                     # mean peak-to-peak ring period [s]
-    zeta: 0.021                     # damping ratio from the peak log decrement
+    zeta: 0.022                     # damping ratio from the peak log decrement
     overshoot_m_s: 0.08             # first ring peak's amplitude above the local trend [m/s]
     duration: 20.0                  # time until the ring decays below settle_frac of overshoot_m_s [s]
     peak_v_reelout_m_s: 1.93        # raw v_reelout max within ring_span [m/s]
@@ -142,16 +142,16 @@ traj_opt:
   reopt:
     requests: 3                     # solves that completed, accepted or rejected
     blocking: true                  # simulation held while a solve ran
-    blocked: 0.0                    # wall time the simulation was frozen waiting for replies [s]
-    cache_hits: 4                   # optimizer steps, startup included, served from the solution or failure cache (OptChain) without asking the server
-    cache_misses: 0                 # optimizer steps sent to the server
+    blocked: 27.1                   # wall time the simulation was frozen waiting for replies [s]
+    cache_hits: 0                   # optimizer steps, startup included, served from the solution or failure cache (OptChain) without asking the server
+    cache_misses: 4                 # optimizer steps sent to the server
     cache_rebuilds: 0               # server sessions rebuilt from the cache before a miss
     replayed_from: ""               # scenario whose optimizer results were flown instead of asking the optimizer (`replay_paths`); empty for a normal run
     installed: 3                    # new paths actually flown
     cycle_wall:
-      t_055.7_s: 0.0                # wall time from the first request to the verdict (installed), every retry included, at L = 220 m [s]
-      t_084.9_s: 0.0                # wall time from the first request to the verdict (installed), every retry included, at L = 272 m [s]
-      t_116.7_s: 0.0                # wall time from the first request to the verdict (installed), every retry included, at L = 328 m [s]
+      t_055.7_s: 9.1                # wall time from the first request to the verdict (installed), every retry included, at L = 220 m [s]
+      t_084.9_s: 9.1                # wall time from the first request to the verdict (installed), every retry included, at L = 272 m [s]
+      t_116.7_s: 9.1                # wall time from the first request to the verdict (installed), every retry included, at L = 328 m [s]
     blend_retries: 0                # cold-restart attempts spent on a rejected reply — a folded blend, a collapsed prediction, or a clearance/elevation shortfall re-asked at a raised floor — across every install this run
     challenges: 0                   # cold challenger solves run against an accepted reply that grew by more than challenge_growth while predicting less than the previous install
     challenges_won: 0               # challengers installed instead of the reply they challenged
@@ -170,11 +170,11 @@ traj_opt:
     shift_delivery:
       t_138.0_s: "blended in"       # +1.00° of shift, curvature margin 1.96 vs 0.82 required
   droop_profile:
-    az_00_20_pct: 1.31              # kite below the path's elevation centre [deg], over 2255 samples; the path itself sits 0.31 half-spans down there and the kite 0.05° under it
-    az_20_40_pct: 0.14              # kite below the path's elevation centre [deg], over 2564 samples; the path itself sits 0.08 half-spans down there and the kite 0.30° under it
-    az_40_60_pct: -8.78             # kite below the path's elevation centre [deg], over 4674 samples; the path itself sits -0.46 half-spans down there and the kite 7.22° under it
-    az_60_80_pct: 0.73              # kite below the path's elevation centre [deg], over 1736 samples; the path itself sits 0.03 half-spans down there and the kite -0.59° under it
-    az_80_100_pct: 0.1              # kite below the path's elevation centre [deg], over 2193 samples; the path itself sits -0.06 half-spans down there and the kite -0.37° under it
+    az_00_20_pct: 1.31              # kite below the path's elevation centre [deg], over 2257 samples; the path itself sits 0.31 half-spans down there and the kite 0.05° under it
+    az_20_40_pct: 0.13              # kite below the path's elevation centre [deg], over 2565 samples; the path itself sits 0.08 half-spans down there and the kite 0.31° under it
+    az_40_60_pct: -8.78             # kite below the path's elevation centre [deg], over 4671 samples; the path itself sits -0.46 half-spans down there and the kite 7.22° under it
+    az_60_80_pct: 0.73              # kite below the path's elevation centre [deg], over 1735 samples; the path itself sits 0.03 half-spans down there and the kite -0.59° under it
+    az_80_100_pct: 0.1              # kite below the path's elevation centre [deg], over 2194 samples; the path itself sits -0.06 half-spans down there and the kite -0.37° under it
     centre_to_lobe_deg: 0.0         # how much deeper the kite flies in its worst azimuth band than in the crossing — what a SHAPED lift is aimed at, where el_offset_final can only move the pattern rigidly [deg]
   lift_budget:
     delivered_deg: 1.0              # rigid lift the path in the air actually carries — el_offset_final once it has been delivered [deg]
@@ -182,7 +182,7 @@ traj_opt:
     commanded_el_height_deg: 8.47   # mean commanded pattern height [deg]
     wing_deg: 0.5                   # el_offset_wing, the fixed lobe lift baked into every installed path [deg]
     el_min_run_deg: 10.2            # lowest elevation over the whole run — usually set in PHASE 5 at 4 m/s and up, so el_offset_final does move it; the entry sets it below that [deg]
-    el_min_final_deg: 21.18         # lowest elevation in phase 5, which is what el_offset_final buys [deg]
+    el_min_final_deg: 21.17         # lowest elevation in phase 5, which is what el_offset_final buys [deg]
     azimuth_reach_pos_deg: 5.78     # reach margin: flew 18.40° against the 12.62° required by min_span_frac = 0.70, +46 %
     azimuth_reach_neg_deg: 6.0      # reach margin: flew 18.62° against the 12.62° required by min_span_frac = 0.70, +48 %
     elevation_span_deg: 2.69        # reach margin: flew 8.61° against the 5.93° required by min_span_frac = 0.70, +45 %
@@ -205,34 +205,34 @@ traj_opt:
     force_limit: "soft"             # the reel-out law itself limits the force, inverting the optimizer's own saturating tension curve (beta 3e-02/1e-03, force filtered at tau = 1.00 s); the UpperForceController is held in reset, so upper_force_pct is 0 by construction
 performance:
   sim_time: 178.2                   # simulated time [s]
-  wall_time: 26.8                   # wall-clock time [s]
-  total_wall_time: 33.5             # the whole script: package loading, init, settling, the startup solve and the run, up to this summary — the archive copy and any plots follow it [s]
-  optimization_time: 0.1            # wall time waiting for the optimizer: the startup solve (0.1 s) plus every blocking re-optimization (traj_opt.reopt.blocked) [s]
-  max_optimization_time: 0.1        # longest wall time to compute a new figure of eight, retries included: the startup solve; the slowest re-optimization took 0.0 s [s]
-  realtime_factor: 6.64             # sim_time / wall_time, excluding time frozen for re-optimization
-  ms_per_step: 1.7                  # wall time per step, excluding time frozen for re-optimization [ms]
+  wall_time: 61.4                   # wall-clock time [s]
+  total_wall_time: 82.8             # the whole script: package loading, init, settling, the startup solve and the run, up to this summary — the archive copy and any plots follow it [s]
+  optimization_time: 42.3           # wall time waiting for the optimizer: the startup solve (15.1 s) plus every blocking re-optimization (traj_opt.reopt.blocked) [s]
+  max_optimization_time: 15.1       # longest wall time to compute a new figure of eight, retries included: the startup solve; the slowest re-optimization took 9.1 s [s]
+  realtime_factor: 5.21             # sim_time / wall_time, excluding time frozen for re-optimization
+  ms_per_step: 2.1                  # wall time per step, excluding time frozen for re-optimization [ms]
   steps: 16036                      # step count
   dt: 0.011111111111111112          # simulation timestep [s]
   vsm_interval: 5                   # VSM aerodynamic update interval [steps]
 summary:
-  date: "2026-11-29"                # wall-clock date the run finished
-  time: "13:46:17"                  # wall-clock time the run finished
+  date: "2026-12-01"                # wall-clock date the run finished
+  time: "05:13:23"                  # wall-clock time the run finished
   wind_speed_gnd: 4.0               # wind speed at 6 m sent to the optimizer [m/s]
   power_ratio: 1.02                 # measured / predicted reel-out power [-]
   success_criteria: "all 10 passed" # pass/fail verdict vs V3Kite's success criteria
   cross_track_rms_deg: 0.5          # RMS cross-track error, settled window [deg]
-  total_wall_time: 33.5             # the whole script, start to this summary [s]
-  realtime_factor: 6.64             # sim_time / wall_time, excluding time frozen for re-optimization
+  total_wall_time: 82.8             # the whole script, start to this summary [s]
+  realtime_factor: 5.21             # sim_time / wall_time, excluding time frozen for re-optimization
   optimization_requests: 3          # solves that completed, accepted or rejected
   optimizations_installed: 3        # new paths actually flown
   fastest_fig8: 26.7                # shortest time for flying one full figure of eight [s]
-  max_optimization_time: 0.1        # longest wall time to compute a new figure of eight, retries included [s]
-  av_power_ro: 3343                 # mean reel-out power over phase four [W]
+  max_optimization_time: 15.1       # longest wall time to compute a new figure of eight, retries included [s]
+  av_power_ro: 3342                 # mean reel-out power over phase four [W]
   min_power_ro: 2487                # min reel-out power over phase four, last 2 s excluded [W]
-  max_power_ro: 4926                # max reel-out power over phase four [W]
+  max_power_ro: 4925                # max reel-out power over phase four [W]
   min_force_ro: 1532                # min tether force over phase four, last 2 s excluded [N]
-  av_force_ro: 1876                 # mean tether force over phase four [N]
-  max_force_ro: 2530                # max tether force over phase four [N]
+  av_force_ro: 1875                 # mean tether force over phase four [N]
+  max_force_ro: 2529                # max tether force over phase four [N]
   v_ro_min: 1.61                    # min reel-out speed over phase four, last 2 s excluded [m/s]
   v_ro_av: 1.77                     # mean reel-out speed over phase four [m/s]
   v_ro_max: 1.99                    # max reel-out speed over phase four [m/s]
